@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+  <h2>Welcome to the XSS Playground</h2>
+  <p>
+    This project provides a controlled environment designed to demonstrate and practice different types of 
+    Cross-Site Scripting (XSS) vulnerabilities. Each section is intentionally vulnerable for educational and 
+    security research purposes.
+  </p>
+
+  <ul>
+    <li><strong>Reflected XSS</strong> – User input is immediately reflected in the server response.</li>
+    <li><strong>Stored XSS</strong> – User input is stored and displayed to all future visitors.</li>
+    <li><strong>DOM-Based XSS</strong> – The attack is executed entirely within the client's browser using insecure JavaScript.</li>
+  </ul>
+
+  <p>
+    Use this application only in a local or isolated test environment. Do not host intentionally vulnerable 
+    applications on public servers.
+  </p>
+</div>
+{% endblock %}

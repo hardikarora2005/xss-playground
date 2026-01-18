@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+  <h2>Reflected XSS Demonstration</h2>
+
+  <p>
+    This page demonstrates a Reflected Cross-Site Scripting vulnerability. Any input submitted here is 
+    processed by the server and returned directly to the browser without sanitization.
+  </p>
+
+  <form method="post" action="{{ url_for('reflected') }}">
+    <label>Enter input:</label>
+    <input 
+      type="text" 
+      name="search"
+      placeholder='Example: <script>alert("XSS")</script>'
+    />
+    <button type="submit">Submit</button>
+  </form>
+
+  <div class="output">
+    <strong>Output:</strong><br />
+    {% if msg %}
+      <div>{{ msg|safe }}</div>
+    {% else %}
+      <small>No input provided.</small>
+    {% endif %}
+  </div>
+
+  <p>
+    You may also test using a GET parameter, for example:<br>
+    <code>?search=&lt;script&gt;alert(1)&lt;/script&gt;</code>
+  </p>
+</div>
+{% endblock %}

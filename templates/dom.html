@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+  <h2>DOM-Based XSS Demonstration</h2>
+
+  <p>
+    This page demonstrates a DOM-Based Cross-Site Scripting vulnerability. The input you provide is processed 
+    entirely on the client side using JavaScript and inserted directly into the DOM without validation.
+  </p>
+
+  <label for="domInput">Enter input:</label>
+  <input
+    id="domInput"
+    type="text"
+    placeholder='Example: <img src=x onerror="alert(`DOM XSS`)" />'
+  />
+
+  <button id="domButton">Render</button>
+
+  <div class="output" id="domOutput">
+    <small>No content rendered yet.</small>
+  </div>
+
+  <p>
+    You may also test DOM XSS using the URL hash parameter:<br>
+    <code>#payload=&lt;script&gt;alert("Hash XSS")&lt;/script&gt;</code>
+  </p>
+</div>
+
+<script src="{{ url_for('static', filename='dom-xss.js') }}"></script>
+{% endblock %}

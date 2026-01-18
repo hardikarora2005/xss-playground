@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+  <h2>Stored XSS Demonstration</h2>
+
+  <p>
+    This page illustrates a Stored Cross-Site Scripting vulnerability. User comments are stored on the server 
+    and displayed to all visitors without any sanitization or validation.
+  </p>
+
+  <form method="post" action="{{ url_for('stored') }}">
+    <label>Comment:</label>
+    <textarea 
+      name="comment" 
+      rows="3"
+      placeholder='Example: <script>alert("Stored XSS")</script>'
+    ></textarea>
+    <button type="submit">Post Comment</button>
+  </form>
+
+  <div class="output">
+    <strong>Stored Comments:</strong><br>
+    {% if comments %}
+      {% for c in comments %}
+        <div class="comment">{{ c|safe }}</div>
+      {% endfor %}
+    {% else %}
+      <small>No comments available.</small>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
